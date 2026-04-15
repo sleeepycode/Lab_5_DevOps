@@ -34,7 +34,7 @@ def test_create_user_with_valid_email():
     }
     response = client.post("/api/v1/user", json=new_user)
     assert response.status_code == 201
-    assert isinstance(response.json(), int) 
+    assert isinstance(response.json(), int)
     
     get_response = client.get("/api/v1/user", params={'email': new_user['email']})
     assert get_response.status_code == 200
@@ -51,13 +51,13 @@ def test_create_user_with_invalid_email():
     assert response.json() == {"detail": "User with this email already exists"}
 
 def test_delete_user():
+
     new_user = {
         'name': 'To Delete',
         'email': 'delete@example.com'
     }
     create_response = client.post("/api/v1/user", json=new_user)
     assert create_response.status_code == 201
-    user_id = create_response.json()
     
     delete_response = client.delete("/api/v1/user", params={'email': new_user['email']})
     assert delete_response.status_code == 204
